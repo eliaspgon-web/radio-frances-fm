@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/><stop offset=".45" stop-color="#ffc67a"/><stop offset="1" stop-color="#ffe6b8"/>
+    </linearGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b7fa8"/><stop offset=".35" stop-color="#11a7c2"/><stop offset=".75" stop-color="#2fd1c9"/><stop offset="1" stop-color="#8ee8d8"/>
+    </linearGradient>
+    <linearGradient id="areia" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e2b3"/><stop offset="1" stop-color="#e9c98a"/>
+    </linearGradient>
+    <radialGradient id="sol" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d6"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tronco" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#8a5a34"/>
+    </linearGradient>
+    <symbol id="coqueiro" viewBox="0 0 220 320" overflow="visible">
+      <path d="M118 320 C112 240 100 170 120 95 L132 97 C116 170 128 240 136 320 Z" fill="url(#tronco)"/>
+      <g fill="#1f6b3a">
+        <path d="M126 96 C90 60 40 58 4 82 C44 66 86 74 120 104 Z"/>
+        <path d="M126 96 C100 44 62 22 20 24 C64 36 98 62 118 104 Z"/>
+        <path d="M126 96 C140 40 176 18 214 26 C176 40 148 66 132 104 Z"/>
+        <path d="M126 96 C170 70 214 78 236 108 C200 90 164 92 134 106 Z"/>
+        <path d="M126 96 C112 120 74 150 40 156 C76 136 100 116 120 98 Z"/>
+        <path d="M126 96 C150 118 182 150 196 176 C170 150 148 126 130 102 Z"/>
+      </g>
+      <g fill="#2d8a4c" opacity=".8">
+        <path d="M126 96 C104 70 70 50 34 50 C70 62 100 82 120 104 Z"/>
+        <path d="M126 96 C150 68 186 56 222 64 C186 72 154 86 132 104 Z"/>
+      </g>
+      <circle cx="122" cy="102" r="7" fill="#6b4a1e"/><circle cx="132" cy="104" r="6.5" fill="#7a5524"/>
+    </symbol>
+    <symbol id="jangada" viewBox="0 0 80 90" overflow="visible">
+      <path d="M6 78 L74 78 L66 86 L14 86 Z" fill="#7b4a26"/>
+      <path d="M38 76 L38 6" stroke="#5a3a22" stroke-width="2.5"/>
+      <path d="M40 8 C62 30 70 56 70 74 L40 74 Z" fill="var(--vela,#fff)"/>
+    </symbol>
+  </defs>
+  <rect width="1600" height="320" fill="url(#ceu)"/>
+  <circle cx="1180" cy="120" r="120" fill="url(#sol)"/>
+  <circle cx="1180" cy="120" r="42" fill="#fff3cf"/>
+  <path d="M0 150 C300 140 600 156 900 148 C1200 140 1400 152 1600 146 L1600 320 L0 320 Z" fill="url(#mar)"/>
+  <g fill="#ffffff" opacity=".35">
+    <path d="M60 176 C200 170 320 180 460 174 C340 186 200 184 60 176 Z"/>
+    <path d="M700 168 C820 162 960 170 1080 166 C960 176 820 176 700 168 Z"/>
+    <path d="M300 206 C460 198 620 212 780 204 C620 220 460 218 300 206 Z"/>
+    <path d="M1000 196 C1140 190 1300 200 1460 194 C1300 208 1140 206 1000 196 Z"/>
+  </g>
+  <g fill="#bff3e6" opacity=".55">
+    <ellipse cx="560" cy="232" rx="120" ry="12"/><ellipse cx="900" cy="226" rx="90" ry="9"/><ellipse cx="1260" cy="236" rx="110" ry="11"/>
+  </g>
+  <g>
+    <use href="#jangada" x="760" y="150" width="56" height="64" style="--vela:#ffffff"/>
+    <use href="#jangada" x="880" y="162" width="44" height="50" style="--vela:#ff5a3c"/>
+    <use href="#jangada" x="1010" y="142" width="62" height="70" style="--vela:#ffd23f"/>
+    <use href="#jangada" x="640" y="170" width="36" height="42" style="--vela:#ffffff"/>
+  </g>
+  <path d="M0 262 C260 248 520 258 800 252 C1080 246 1340 256 1600 250 L1600 320 L0 320 Z" fill="url(#areia)"/>
+  <path d="M0 262 C260 248 520 258 800 252 C1080 246 1340 256 1600 250" fill="none" stroke="#ffffff" stroke-width="5" opacity=".7"/>
+  <use href="#coqueiro" x="1280" y="10" width="220" height="320"/>
+  <use href="#coqueiro" x="1420" y="40" width="190" height="290"/>
+  <use href="#coqueiro" x="1180" y="70" width="150" height="250"/>
+</svg>
