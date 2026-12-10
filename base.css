@@ -496,3 +496,4 @@ html{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
 .ordem-alca{cursor:grab;touch-action:none;user-select:none;font-size:1.2rem;color:#8a90a0;padding:4px 6px}
 .ordem-n{width:22px;text-align:center;font-weight:800;color:var(--primary)}
 .ordem-nome{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ordem-nome small{color:#6b7180;font-weight:600}
+.pg-salvar{justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid #eceef3}

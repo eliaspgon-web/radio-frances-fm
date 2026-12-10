@@ -990,7 +990,7 @@
       </div>`;
     $("[data-close]", ov).onclick = fecharAdmin;
     $$("[data-tab]", ov).forEach((b) => (b.onclick = () => { aba = b.dataset.tab; telaPainel(ov); ov.scrollTop = 0; }));
-    $("[data-act=save]", ov).onclick = salvar;
+    $("[data-act=save]", ov).onclick = async () => { await salvar(); if (aba === "programacao") abaProgramacao($(".adm-body", ov)); };
     $("[data-act=export]", ov).onclick = exportar;
     $("[data-act=import]", ov).onclick = importar;
     $("[data-act=sair]", ov).onclick = sair;
@@ -1635,8 +1635,7 @@
     if (!progRadio || !rs.find((r) => r.id === progRadio)) progRadio = rs[0].id;
     const r = rs.find((x) => x.id === progRadio);
     r.programas = (r.programas || []).map((p) => Object.assign(progNovo(), p));
-    const ordenar = () => r.programas.sort((a, b) => (minutos(a.inicio) ?? 9999) - (minutos(b.inicio) ?? 9999));
-    const agora = programaAtual(r);
+        const agora = programaAtual(r);
     body.innerHTML = `
       <div class="adm-head"><h3>Programação das rádios</h3><button class="btn primary sm" data-pg-add>+ Novo programa</button></div>
       <div class="chips pg-radios">${rs.map((x) => `<label class="chip"><input type="radio" name="pgr" value="${esc(x.id)}" ${x.id === progRadio ? "checked" : ""}><span>${esc((x.frequencia || "").replace(" FM", "") + " " + ((x.cidade || x.nome).split(" - ")[0]))} (${(x.programas || []).length})</span></label>`).join("")}</div>
@@ -1663,6 +1662,7 @@
             <label class="f full check"><input type="checkbox" data-k="mostrarComMusica" ${p.mostrarComMusica ? "checked" : ""}> Mostrar o programa mesmo se a rádio mandar nome de música nesse horário</label>
             <div class="f full"><span>Copiar este programa para</span><div class="chips">${rs.filter((x) => x.id !== r.id).map((x) => `<button type="button" class="btn ghost sm" data-copiar="${esc(x.id)}">${esc((x.frequencia || "").replace(" FM", "") + " " + ((x.cidade || x.nome).split(" - ")[0]))}</button>`).join("")}</div></div>
           </div>
+          <div class="adm-actions pg-salvar"><button type="button" class="btn primary sm" data-pg-save>💾 Salvar e publicar</button></div>
         </article>`).join("") || `<p class="hint">Nenhum programa nesta rádio. Clique em <b>+ Novo programa</b>.</p>`}</div>`;
     $$("[name=pgr]", body).forEach((c) => (c.onchange = () => { progRadio = c.value; abaProgramacao(body); }));
     $("[data-pg-add]", body).onclick = () => { r.programas.unshift(progNovo()); abaProgramacao(body); irParaNovo(body, ".pg-card", false); };
@@ -1685,8 +1685,15 @@
       ligarImagens(card);
       $$(".img-field input[data-k]", card).forEach((inp) => inp.addEventListener("input", () => { p[inp.dataset.k] = inp.value.trim(); $(".pg-thumb", card).innerHTML = safeUrl(p.imagem) ? `<img src="${esc(safeUrl(p.imagem))}" alt="">` : tipoProg(p.tipo)[1]; }));
     });
-    // ao sair de um campo de horário, reordena pela hora de início
-    $$("[data-k=inicio]", body).forEach((inp) => inp.addEventListener("change", () => { ordenar(); abaProgramacao(body); }));
+    // salvar e publicar direto do programa; a lista se organiza pela hora só depois de salvar
+    $$("[data-pg-save]", body).forEach((bt) => (bt.onclick = async () => {
+      const id = r.programas[+bt.closest(".pg-card").dataset.i].id;
+      bt.disabled = true; bt.textContent = "Publicando…";
+      await salvar();
+      abaProgramacao(body);
+      const i = r.programas.findIndex((x) => x.id === id), c = $$(".pg-card", body)[i];
+      if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.add("adm-novo"); setTimeout(() => c.classList.remove("adm-novo"), 2200); }
+    }));
   }
   function resumoProg(p) {
     const d = p.dias && p.dias.length ? p.dias : [];
@@ -2512,6 +2519,7 @@
   // ----- salvar / exportar / importar -----
   async function salvar() {
     rascunho.radios.forEach((r) => (r.id = r.id || uid()));
+    rascunho.radios.forEach((r) => { if (Array.isArray(r.programas)) r.programas.sort((a, b) => (minutos(a.inicio) ?? 9999) - (minutos(b.inicio) ?? 9999)); });   // programação em ordem de horário
     if (PREVIEW) {
       lsSet(LS_CFG, JSON.stringify(rascunho));
       aplicarNovaConfig();
