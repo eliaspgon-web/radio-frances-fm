@@ -134,6 +134,14 @@ input[type=range][data-np=vol]{accent-color:var(--accent)}
 .adm-modal{position:absolute;inset:0;background:rgba(8,12,24,.5);display:grid;place-items:center;padding:16px}
 .adm-modal>div{background:#fff;border-radius:16px;padding:20px;width:min(640px,100%)}
 .adm-modal textarea{width:100%;font-family:ui-monospace,monospace;font-size:.8rem;border:1.5px solid #dfe2ea;border-radius:10px;padding:10px;margin-bottom:10px}
+/* painel como página normal: ocupa a tela toda e rola como um site */
+#ra-admin.open.pagina{display:block;padding:0;background:#f5f6f9;overflow-y:auto;backdrop-filter:none;-webkit-overflow-scrolling:touch}
+#ra-admin.pagina .adm{width:100%;height:auto;min-height:100%;border-radius:0;box-shadow:none;overflow:visible;display:block}
+.adm-fixo{position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+#ra-admin.pagina .adm-tabs{flex-wrap:wrap;overflow:visible}
+#ra-admin.pagina .adm-body{overflow:visible;max-width:1200px;margin:0 auto;padding:22px 18px 60px}
+html.adm-aberto,html.adm-aberto body{overflow:hidden}
+@media (max-width:640px){#ra-admin.pagina .adm-tabs{flex-wrap:nowrap;overflow-x:auto}#ra-admin.pagina .adm-body{padding:14px 12px 60px}}
 @media (max-width:640px){.adm{height:100vh;border-radius:0}#ra-admin{padding:0}.adm-top .adm-actions .ghost{display:none}.modos{grid-template-columns:1fr 1fr}.modos .pal-card{padding:10px}}
 
 /* foco visível para teclado */

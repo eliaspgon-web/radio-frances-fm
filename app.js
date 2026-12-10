@@ -870,7 +870,7 @@
     rascunho = clone(config);
     telaPainel(ov);
   }
-  function fecharAdmin() { pararAudiencia(); limparImpressao(); const ov = $("#ra-admin"); if (ov) ov.className = ""; }
+  function fecharAdmin() { pararAudiencia(); limparImpressao(); const ov = $("#ra-admin"); if (ov) ov.className = ""; document.documentElement.classList.remove("adm-aberto"); }
   function guardarSessao() {
     try {
       sessionStorage.removeItem(LS_SES); localStorage.removeItem(LS_SES);
@@ -880,6 +880,7 @@
   function sessaoExpirou() { sessao = null; guardarSessao(); toast("Sua sessão expirou. Entre novamente.", "err"); telaLogin($("#ra-admin")); }
 
   function telaLogin(ov, msg = "") {
+    ov.classList.remove("pagina"); document.documentElement.classList.remove("adm-aberto");
     ov.innerHTML = `
       <div class="adm-login">
         <button class="adm-x" data-close aria-label="Fechar">×</button>
@@ -940,8 +941,10 @@
 
   function telaPainel(ov) {
     pararAudiencia();
+    ov.classList.add("pagina"); document.documentElement.classList.add("adm-aberto");
     ov.innerHTML = `
       <div class="adm">
+        <div class="adm-fixo">
         <header class="adm-top">
           <div><strong>Painel gerencial</strong><small>${esc(rascunho.site.nome || "")}</small></div>
           <div class="adm-user" title="${esc(sessao.usuario)}"><span class="av">${esc(iniciais(sessao.nome))}</span><span><b>${esc(sessao.nome)}</b><small>${esc(sessao.papelNome || PAPEIS[sessao.papel] || "")}</small></span><button class="btn ghost sm" data-act="sair">Sair</button></div>
@@ -955,10 +958,11 @@
         <nav class="adm-tabs">
           ${[["radios", "📻 Rádios / Streaming"], ["noticias", "📰 Notícias"], ["contato", "💬 WhatsApp"], ["programacao", "📅 Programação"], ["banners", "🖼 Banners"], ["aparencia", "🎨 Aparência"], ...(ESTATICO || PREVIEW ? [["github", "🔗 Publicar no GitHub"]] : []), ["audiencia", "📊 Audiência"], ...(ehAdmin() ? [["usuarios", "👥 Usuários"]] : []), ["conta", "🔒 Minha senha"]].map(([k, t]) => `<button data-tab="${k}" class="${aba === k ? "on" : ""}">${t}</button>`).join("")}
         </nav>
+        </div>
         <section class="adm-body"></section>
       </div>`;
     $("[data-close]", ov).onclick = fecharAdmin;
-    $$("[data-tab]", ov).forEach((b) => (b.onclick = () => { aba = b.dataset.tab; telaPainel(ov); }));
+    $$("[data-tab]", ov).forEach((b) => (b.onclick = () => { aba = b.dataset.tab; telaPainel(ov); ov.scrollTop = 0; }));
     $("[data-act=save]", ov).onclick = salvar;
     $("[data-act=export]", ov).onclick = exportar;
     $("[data-act=import]", ov).onclick = importar;
