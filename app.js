@@ -4,10 +4,10 @@
    + painel gerencial (rádios, logos, notícias, aparência)
    ========================================================= */
 (function () {
+  "use strict";
   // ao atualizar a página, o site volta sempre para o topo
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   addEventListener("load", () => { if (!location.hash) scrollTo(0, 0); });
-  "use strict";
 
   const PREVIEW = !!window.RADIO_EMBED;           // versão de demonstração (sem servidor)
   const LS_CFG = "radioapp.config.v1";
