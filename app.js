@@ -1662,13 +1662,16 @@
             <label class="f full check"><input type="checkbox" data-k="mostrarComMusica" ${p.mostrarComMusica ? "checked" : ""}> Mostrar o programa mesmo se a rádio mandar nome de música nesse horário</label>
             <div class="f full"><span>Copiar este programa para</span><div class="chips">${rs.filter((x) => x.id !== r.id).map((x) => `<button type="button" class="btn ghost sm" data-copiar="${esc(x.id)}">${esc((x.frequencia || "").replace(" FM", "") + " " + ((x.cidade || x.nome).split(" - ")[0]))}</button>`).join("")}</div></div>
           </div>
+          <p class="pg-conflito" data-conflito ${avisoConflito(r.programas, p) ? "" : "hidden"}>${esc(avisoConflito(r.programas, p))}</p>
           <div class="adm-actions pg-salvar"><button type="button" class="btn primary sm" data-pg-save>💾 Salvar e publicar</button></div>
         </article>`).join("") || `<p class="hint">Nenhum programa nesta rádio. Clique em <b>+ Novo programa</b>.</p>`}</div>`;
     $$("[name=pgr]", body).forEach((c) => (c.onchange = () => { progRadio = c.value; abaProgramacao(body); }));
     $("[data-pg-add]", body).onclick = () => { r.programas.unshift(progNovo()); abaProgramacao(body); irParaNovo(body, ".pg-card", false); };
+    const atualizarConflitos = () => $$(".pg-card", body).forEach((c) => { const q = r.programas[+c.dataset.i], el = $("[data-conflito]", c); if (!q || !el) return; const t = avisoConflito(r.programas, q); el.textContent = t; el.hidden = !t; c.classList.toggle("pg-choque", !!t); });
+    atualizarConflitos();
     $$(".pg-card", body).forEach((card) => {
       const p = r.programas[+card.dataset.i];
-      const resumo = () => { $(".pg-quando", card).textContent = resumoProg(p); };
+      const resumo = () => { $(".pg-quando", card).textContent = resumoProg(p); atualizarConflitos(); };
       $$("[data-k]", card).forEach((inp) => inp.addEventListener(inp.type === "checkbox" || inp.tagName === "SELECT" ? "change" : "input", () => {
         const k = inp.dataset.k; p[k] = inp.type === "checkbox" ? inp.checked : inp.value.trim();
         if (k === "nome") $(".adm-card-top strong", card).textContent = inp.value || "Programa sem nome";
@@ -1687,13 +1690,33 @@
     });
     // salvar e publicar direto do programa; a lista se organiza pela hora só depois de salvar
     $$("[data-pg-save]", body).forEach((bt) => (bt.onclick = async () => {
-      const id = r.programas[+bt.closest(".pg-card").dataset.i].id;
+      const prog = r.programas[+bt.closest(".pg-card").dataset.i], id = prog.id;
+      if (conflitosProg(r.programas, prog).length && !bt.dataset.mesmoAssim) {
+        bt.dataset.mesmoAssim = 1; bt.textContent = "⚠ Salvar mesmo assim"; toast("Este horário já tem programação ativa. Ajuste o horário ou clique de novo para salvar mesmo assim.", "err");
+        setTimeout(() => { delete bt.dataset.mesmoAssim; if (!bt.disabled) bt.textContent = "💾 Salvar e publicar"; }, 6000); return;
+      }
       bt.disabled = true; bt.textContent = "Publicando…";
       await salvar();
       abaProgramacao(body);
       const i = r.programas.findIndex((x) => x.id === id), c = $$(".pg-card", body)[i];
       if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.add("adm-novo"); setTimeout(() => c.classList.remove("adm-novo"), 2200); }
     }));
+  }
+  // conflitos: outro programa ativo da mesma rádio, em dia em comum, com horário que se sobrepõe
+  function faixasProg(p) {
+    const ini = minutos(p.inicio), fim = minutos(p.fim); if (ini == null || fim == null) return [];
+    const dias = p.dias && p.dias.length ? p.dias : [0, 1, 2, 3, 4, 5, 6], f = [];
+    dias.forEach((d) => { if (fim > ini) f.push([d * 1440 + ini, d * 1440 + fim]); else { f.push([d * 1440 + ini, d * 1440 + 1440]); f.push([((d + 1) % 7) * 1440, ((d + 1) % 7) * 1440 + fim]); } });   // passa da meia-noite
+    return f;
+  }
+  function conflitosProg(lista, p) {
+    if (!p.ativo) return [];
+    const a = faixasProg(p);
+    return lista.filter((q) => q !== p && q.ativo && faixasProg(q).some(([i2, f2]) => a.some(([i1, f1]) => i1 < f2 && i2 < f1)));
+  }
+  function avisoConflito(lista, p) {
+    const c = conflitosProg(lista, p);
+    return c.length ? "⚠ Já existe programação ativa neste horário: " + c.map((q) => `${q.nome || "Programa sem nome"} (${resumoProg(q).replace(/^\S+\s/, "")})`).join("; ") : "";
   }
   function resumoProg(p) {
     const d = p.dias && p.dias.length ? p.dias : [];

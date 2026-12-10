@@ -497,3 +497,4 @@ html{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
 .ordem-n{width:22px;text-align:center;font-weight:800;color:var(--primary)}
 .ordem-nome{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ordem-nome small{color:#6b7180;font-weight:600}
 .pg-salvar{justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid #eceef3}
+.pg-conflito{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff4e5;color:#8a4b00;font-weight:700;font-size:.9rem}.pg-card.pg-choque{border-color:#f0a020;box-shadow:0 0 0 2px #f6c46a}
