@@ -75,6 +75,15 @@
       "stream": "https://s16.maxcast.com.br:8711/live",
       "logo": "assets/site/icone.svg",
       "ativo": true
+    },
+    {
+      "id": "9szmfa0",
+      "nome": "Francês FM Coruripe",
+      "cidade": "Coruripe - AL",
+      "frequencia": "104.3",
+      "stream": "https://s13.maxcast.com.br:8729/live",
+      "logo": "assets/site/logo_frances_fm.svg",
+      "ativo": true
     }
   ],
   "contato": [
