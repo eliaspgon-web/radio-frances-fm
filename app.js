@@ -134,18 +134,6 @@
   const urlStream = (u) => { u = String(u || "").trim(); if (!u) return ""; if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, ""); if (location.protocol === "https:" && /^http:\/\//i.test(u)) u = "https://" + u.slice(7); return u; };
   const radiosAtivas = () => (config.radios || []).filter((r) => r.ativo !== false).map((r) => { if (r.stream) r.stream = urlStream(r.stream); return r; });
 
-  // nome da rádio inteiro numa linha: diminui a letra até caber no cartão
-  function caberNomes() {
-    $$("[data-stations] .station-info strong, [data-stations] .station-info small").forEach((el) => {
-      el.style.fontSize = "";
-      const base = parseFloat(getComputedStyle(el).fontSize) || 16, min = el.tagName === "STRONG" ? 10 : 9;
-      let f = base;
-      while (el.scrollWidth > el.clientWidth + 1 && f > min) { f -= 0.5; el.style.fontSize = f + "px"; }
-    });
-  }
-  let caberT; addEventListener("resize", () => { clearTimeout(caberT); caberT = setTimeout(caberNomes, 150); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => caberNomes());
-
   function renderRadios() {
     const lista = radiosAtivas();
     $$("[data-stations]").forEach((box) => {
@@ -159,7 +147,6 @@
           <span class="station-state"><span class="station-eq" aria-hidden="true"><i></i><i></i><i></i></span><em class="st-play">▶</em><em class="st-on">No ar</em></span>
         </button>`).join("") : `<p class="empty">Nenhuma rádio cadastrada. Abra o painel para adicionar.</p>`;
     });
-    requestAnimationFrame(caberNomes);
     $$("[data-stations] .station").forEach((b) => b.addEventListener("click", () => {
       const r = radiosAtivas().find((x) => x.id === b.dataset.id);
       if (!r) return;
