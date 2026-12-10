@@ -144,6 +144,7 @@
     });
   }
   let caberT; addEventListener("resize", () => { clearTimeout(caberT); caberT = setTimeout(caberNomes, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => caberNomes());
 
   function renderRadios() {
     const lista = radiosAtivas();
