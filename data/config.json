@@ -176,8 +176,8 @@
       {
         "id": "exrede",
         "titulo": "Exemplo: Rede Francês FM",
-        "imagem": "assets/banners/exemplo-rede-720.jpg",
-        "imagemCelular": "assets/banners/exemplo-rede.jpg",
+        "imagem": "assets/banners/rede-7cidades-720.jpg",
+        "imagemCelular": "assets/banners/rede-7cidades.jpg",
         "alt": "Rede Francês FM: 7 cidades no ar",
         "legenda": "",
         "corFundo": "#000000",
