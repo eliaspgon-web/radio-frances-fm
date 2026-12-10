@@ -1,5 +1,5 @@
 /* ===== Base comum a todos os layouts ===== */
-:root{--primary:#0a7ea4;--accent:#ff6f61;--sun:#2ec4b6;--deep:#053b50;--sand:#eefafa;--wa:#25d366;--radius:18px;--ink:var(--deep);--muted:color-mix(in srgb,var(--deep) 62%,#fff);--line:color-mix(in srgb,var(--deep) 12%,#fff)}
+:root{--primary:#e6231d;--accent:#ff632a;--sun:#fcb91d;--deep:#000000;--sand:#13110f;--wa:#25d366;--radius:18px;--ink:var(--deep);--muted:color-mix(in srgb,var(--deep) 62%,#fff);--line:color-mix(in srgb,var(--deep) 12%,#fff)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Poppins","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}

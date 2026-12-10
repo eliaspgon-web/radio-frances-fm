@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
-:root{--card:color-mix(in srgb,var(--sand) 92%,#fff);--line-c:color-mix(in srgb,#fff 10%,transparent);--txt2:#c7c7c7;--txt3:#8b8d96;--grad:linear-gradient(135deg,#ffae02,#ff4b21 35%,#ff0039 60%,#c2005e 82%,#660099)}
+:root{--bg-photo:url("assets/site/fundo.png");--card:color-mix(in srgb,var(--sand) 92%,#fff);--line-c:color-mix(in srgb,#fff 10%,transparent);--txt2:#c7c7c7;--txt3:#8b8d96;--grad:linear-gradient(135deg,#ffae02,#ff4b21 35%,#ff0039 60%,#c2005e 82%,#660099)}
 body{font-family:"Inter",system-ui,sans-serif;background:var(--deep);color:#fff;min-height:100vh;overflow-x:hidden}
 /* fundo do site: foto fixa à direita + véus */
 body::before{content:"";position:fixed;top:0;right:0;bottom:0;width:100%;max-width:617px;background:var(--bg-photo) 100% center/cover no-repeat;z-index:-2}
@@ -230,7 +230,7 @@ body[data-player=playing] .tab-play::before{content:"";position:absolute;inset:-
 <body data-player="idle">
 <header class="header" id="topo">
   <div class="wrap">
-    <a class="h-logo" href="#inicio" aria-label="Início"><span data-site="logo"></span></a>
+    <a class="h-logo" href="#inicio" aria-label="Início"><span data-site="logo"><img class="site-logo" src="assets/site/logo_frances_fm.svg" alt="Rede Francês FM"></span></a>
     <nav class="h-links">
       <a href="#inicio" class="on">INÍCIO</a>
       <a href="#radios-sec">RÁDIOS</a>
@@ -327,7 +327,7 @@ body[data-player=playing] .tab-play::before{content:"";position:absolute;inset:-
 
 <div class="sheet sheet-left" id="menu" role="dialog" aria-label="Menu">
   <div class="sheet-panel">
-    <span class="h-logo" data-site="logo"></span>
+    <span class="h-logo" data-site="logo"><img class="site-logo" src="assets/site/logo_frances_fm.svg" alt="Rede Francês FM"></span>
     <nav class="menu-nav">
       <a href="#inicio" data-close-sheet><span>▶</span>Início</a>
       <button data-close-sheet data-toggle="#radios"><span>📍</span>Rádios</button>
