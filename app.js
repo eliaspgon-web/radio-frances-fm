@@ -1102,6 +1102,16 @@
     body.innerHTML = `
       <div class="adm-head"><h3>Rádios e endereços de streaming</h3><span class="adm-actions"><button class="btn ghost sm" data-checkall>📡 Verificar se estão no ar</button><button class="btn primary sm" data-add>+ Adicionar rádio</button></span></div>
       <div class="check-resumo" data-checkres hidden></div>
+      <details class="adm-card mon-card"${rascunho.monitor && rascunho.monitor.ntfy ? "" : " open"}><summary><b>🔔 Avisos de queda no celular e e-mail</b> <small data-monres>— carregando status…</small></summary>
+        <p class="hint">A cada 5 minutos o sistema confere todos os streams (inclusive rádios novas). Se algum cair ou voltar, chega um aviso no celular e no e-mail.</p>
+        <div class="grid">
+          <label class="f"><span>Monitor</span><label class="switch" style="margin-top:8px"><input type="checkbox" data-mon="ativo" ${(rascunho.monitor || {}).ativo !== false ? "checked" : ""}><i></i><span>Ligado</span></label></label>
+          <label class="f"><span>Canal no app ntfy (celular)</span><input data-mon="ntfy" value="${esc((rascunho.monitor || {}).ntfy || "")}" placeholder="ex.: francesfm-alerta-123"></label>
+          <label class="f"><span>E-mail para avisos</span><input type="email" data-mon="email" value="${esc((rascunho.monitor || {}).email || "")}" placeholder="seu@email.com"></label>
+        </div>
+        <ol class="hint mon-passos"><li>Instale o app <b>ntfy</b> no celular (Play Store ou App Store).</li><li>No app, toque em <b>+</b> e assine o canal acima (copie exatamente).</li><li>Clique em <b>Salvar alterações</b> e depois em <b>Enviar aviso de teste</b>.</li></ol>
+        <div class="adm-actions"><button type="button" class="btn ghost sm" data-montest>📲 Enviar aviso de teste</button><small class="test-out" data-monout></small></div>
+      </details>
       <div class="adm-card"><div class="grid">
         <label class="f"><span>Rádio que toca ao abrir o app</span><select data-ini>${rs.filter((r) => r.ativo !== false).map((r) => `<option value="${esc(r.id)}" ${(rascunho.site.radioInicial || "maceio") === r.id ? "selected" : ""}>${esc(r.nome)}${r.frequencia ? " · " + esc(r.frequencia) : ""}</option>`).join("")}</select></label>
         <label class="f"><span>Tocar sozinho ao abrir</span><label class="switch" style="margin-top:8px"><input type="checkbox" data-auto ${rascunho.site.autoplay !== false ? "checked" : ""}><i></i><span>${"Ligado"}</span></label></label>
@@ -1136,6 +1146,27 @@
     $("[data-ini]", body).onchange = (e) => (rascunho.site.radioInicial = e.target.value);
     $("[data-auto]", body).onchange = (e) => (rascunho.site.autoplay = e.target.checked);
     $("[data-checkall]", body).onclick = (e) => verificarTodas(body, e.currentTarget);
+    rascunho.monitor = rascunho.monitor || { ativo: true, ntfy: "francesfm-alerta-" + Math.random().toString(16).slice(2, 10), email: "" };
+    $$("[data-mon]", body).forEach((inp) => inp.addEventListener("input", () => { rascunho.monitor[inp.dataset.mon] = inp.type === "checkbox" ? inp.checked : inp.value.trim(); }));
+    $$("[data-mon=ativo]", body).forEach((c) => c.addEventListener("change", () => c.dispatchEvent(new Event("input"))));
+    { const ni = $("[data-mon=ntfy]", body); if (ni && !ni.value) ni.value = rascunho.monitor.ntfy; }
+    $("[data-montest]", body).onclick = async () => {
+      const m = rascunho.monitor, out = $("[data-monout]", body);
+      if (!m.ntfy) { out.textContent = "Informe o canal do ntfy."; out.className = "test-out err"; return; }
+      out.textContent = "Enviando…"; out.className = "test-out";
+      try {
+        const h = { Title: "Teste do monitor Francês FM", Tags: "white_check_mark" }; if (m.email) h.Email = m.email;
+        const r = await fetch("https://ntfy.sh/" + encodeURIComponent(m.ntfy), { method: "POST", headers: h, body: "Se você recebeu esta mensagem, os avisos de queda das rádios estão funcionando." });
+        out.textContent = r.ok ? "✓ Enviado: confira o celular" + (m.email ? " e o e-mail" : "") : "✗ Não enviou (" + r.status + ")"; out.className = "test-out " + (r.ok ? "ok" : "err");
+      } catch (e) { out.textContent = "✗ Não enviou: sem conexão com o ntfy"; out.className = "test-out err"; }
+    };
+    fetch("data/status-streams.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((st) => {
+      const el = $("[data-monres]", body); if (!el) return;
+      if (!st || !st.radios) { el.textContent = "— ainda sem verificação"; return; }
+      const l = Object.values(st.radios), caidas = l.filter((x) => !x.ok);
+      el.textContent = caidas.length ? `— ✗ fora do ar: ${caidas.map((x) => x.nome).join(", ")}` : `— ✓ todas no ar`;
+      el.className = caidas.length ? "mon-err" : "mon-ok";
+    }).catch(() => {});
     $("[data-add]", body).onclick = () => { rs.push({ id: uid(), nome: "Nova rádio", cidade: "", frequencia: "", stream: "", logo: rascunho.site.logo || "", ativo: true }); abaRadios(body); irParaNovo(body, ".adm-card[data-i]", true); };
     $$(".adm-card[data-i]", body).forEach((card) => {
       const i = +card.dataset.i, r = rs[i];

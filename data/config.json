@@ -205,5 +205,10 @@
         "ativo": true
       }
     ]
+  },
+  "monitor": {
+    "ativo": true,
+    "ntfy": "francesfm-alerta-51725b22",
+    "email": ""
   }
 }

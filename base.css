@@ -484,3 +484,4 @@ svg.mapa circle.vivo{animation:mapa-vivo 1.8s ease-in-out infinite}
 .adm-novo{animation:admNovo 2.2s ease}
 @keyframes admNovo{0%,40%{box-shadow:0 0 0 3px var(--primary),0 10px 30px rgba(230,35,29,.25)}100%{box-shadow:none}}
 .check-resumo{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#eef1f6;font-weight:700}.check-resumo.ok{background:#e7f6ec;color:#17733a}.check-resumo.err{background:#fdecea;color:#b3261e}
+.mon-card summary{cursor:pointer;list-style:none}.mon-card summary small{font-weight:600;color:#6b7180}.mon-card small.mon-ok{color:#17733a}.mon-card small.mon-err{color:#b3261e}.mon-passos{margin:10px 0;padding-left:20px}
