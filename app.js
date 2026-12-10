@@ -1251,7 +1251,7 @@
     $$(".ordem-alca", lista).forEach((alca) => alca.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       const item = alca.closest("li"), de = +item.dataset.oi;
-      item.classList.add("arrastando"); alca.setPointerCapture(e.pointerId);
+      item.classList.add("arrastando");
       const mover = (ev) => {
         const alvo = document.elementFromPoint(ev.clientX, ev.clientY); const li = alvo && alvo.closest && alvo.closest("li[data-oi]");
         if (!li || li === item || li.parentNode !== lista) return;
@@ -1259,12 +1259,12 @@
         lista.insertBefore(item, ev.clientY < r.top + r.height / 2 ? li : li.nextSibling);
       };
       const soltar = () => {
-        alca.removeEventListener("pointermove", mover); alca.removeEventListener("pointerup", soltar); alca.removeEventListener("pointercancel", soltar);
+        removeEventListener("pointermove", mover); removeEventListener("pointerup", soltar); removeEventListener("pointercancel", soltar);
         item.classList.remove("arrastando");
         const para = [...lista.children].indexOf(item);
         if (para !== de && para >= 0) aoSoltar(de, para);
       };
-      alca.addEventListener("pointermove", mover); alca.addEventListener("pointerup", soltar); alca.addEventListener("pointercancel", soltar);
+      addEventListener("pointermove", mover); addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar);   // na janela: mover o item no DOM não interrompe o arraste
     }));
   }
 
