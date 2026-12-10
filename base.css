@@ -480,3 +480,6 @@ svg.mapa circle.vivo{animation:mapa-vivo 1.8s ease-in-out infinite}
   #relatorio-print .rp-mapas figcaption{font-weight:700;font-size:11px;margin-bottom:4px}
   #relatorio-print .rp-mapas svg{display:block;width:100%;height:80mm}
 }
+
+.adm-novo{animation:admNovo 2.2s ease}
+@keyframes admNovo{0%,40%{box-shadow:0 0 0 3px var(--primary),0 10px 30px rgba(230,35,29,.25)}100%{box-shadow:none}}

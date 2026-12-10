@@ -999,7 +999,7 @@
             </div>
           </article>`).join("") || `<p class="empty">Nenhum canal cadastrado.</p>`}
       </div>`;
-    $("[data-add]", body).onclick = () => { cs.push({ id: uid(), tipo: "Novo canal", numero: "", descricao: "", mensagem: "Olá! Vim pelo app da {radio}.", ativo: true }); abaContato(body); };
+    $("[data-add]", body).onclick = () => { cs.push({ id: uid(), tipo: "Novo canal", numero: "", descricao: "", mensagem: "Olá! Vim pelo app da {radio}.", ativo: true }); abaContato(body); irParaNovo(body, ".adm-card[data-i]", true); };
     $$(".adm-card", body).forEach((card) => {
       const i = +card.dataset.i, c = cs[i];
       $$("[data-k]", card).forEach((inp) => inp.addEventListener(inp.type === "checkbox" ? "change" : "input", () => {
@@ -1121,7 +1121,7 @@
       </div>`;
     $("[data-ini]", body).onchange = (e) => (rascunho.site.radioInicial = e.target.value);
     $("[data-auto]", body).onchange = (e) => (rascunho.site.autoplay = e.target.checked);
-    $("[data-add]", body).onclick = () => { rs.push({ id: uid(), nome: "Nova rádio", cidade: "", frequencia: "", stream: "", logo: rascunho.site.logo || "", ativo: true }); abaRadios(body); };
+    $("[data-add]", body).onclick = () => { rs.push({ id: uid(), nome: "Nova rádio", cidade: "", frequencia: "", stream: "", logo: rascunho.site.logo || "", ativo: true }); abaRadios(body); irParaNovo(body, ".adm-card[data-i]", true); };
     $$(".adm-card[data-i]", body).forEach((card) => {
       const i = +card.dataset.i, r = rs[i];
       $$("[data-k]", card).forEach((inp) => inp.addEventListener("input", () => {
@@ -1136,6 +1136,16 @@
       $("[data-test]", card).onclick = () => { const inp = $("[data-k=stream]", card); if (inp) { inp.value = r.stream = urlStream(inp.value); } testarStream(r.stream, $(".test-out", card)); };
       ligarImagens(card);
       $$(".img-field input[data-k]", card).forEach((inp) => inp.addEventListener("input", () => (r[inp.dataset.k] = inp.value.trim())));
+    });
+  }
+
+  // depois de "+ Adicionar": rola o painel até o item novo, destaca e já põe o cursor no primeiro campo
+  function irParaNovo(body, sel, ultimo) {
+    const l = $$(sel, body), el = ultimo ? l[l.length - 1] : l[0]; if (!el) return;
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("adm-novo"); setTimeout(() => el.classList.remove("adm-novo"), 2200);
+      const f = $("input:not([type=checkbox]):not([type=color]):not([type=file]), textarea", el); if (f) setTimeout(() => { f.focus({ preventScroll: true }); if (f.select) f.select(); }, 450);
     });
   }
 
@@ -1216,7 +1226,7 @@
     const fa = $("[data-addfeed]", body); if (fa) fa.onclick = () => { n.feeds.push(""); abaNoticias(body); };
     $$("[data-feed]", body).forEach((i) => (i.oninput = () => (n.feeds[+i.dataset.feed] = i.value.trim())));
     $$("[data-delfeed]", body).forEach((b) => (b.onclick = () => { n.feeds.splice(+b.dataset.delfeed, 1); abaNoticias(body); }));
-    $("[data-addnews]", body).onclick = () => { n.manuais.unshift({ id: uid(), titulo: "", resumo: "", imagem: "", link: "", categoria: "", data: new Date().toISOString().slice(0, 10), destaque: false }); abaNoticias(body); };
+    $("[data-addnews]", body).onclick = () => { n.manuais.unshift({ id: uid(), titulo: "", resumo: "", imagem: "", link: "", categoria: "", data: new Date().toISOString().slice(0, 10), destaque: false }); abaNoticias(body); irParaNovo(body, ".adm-card[data-i]", false); };
     $$(".adm-card[data-i]", body).forEach((card) => {
       const x = n.manuais[+card.dataset.i];
       $$("[data-k]", card).forEach((inp) => inp.addEventListener(inp.type === "checkbox" ? "change" : "input", () => {
@@ -1426,7 +1436,7 @@
       const k = inp.dataset.g; b[k] = inp.type === "checkbox" ? inp.checked : inp.type === "number" ? +inp.value : inp.value;
       if (k === "formato") abaBanners(body);
     }));
-    $("[data-bnr-add]", body).onclick = () => { b.itens.unshift(bnrNovo()); abaBanners(body); };
+    $("[data-bnr-add]", body).onclick = () => { b.itens.unshift(bnrNovo()); abaBanners(body); irParaNovo(body, ".bnr-adm", false); };
     $$(".adm-card.bnr-adm", body).forEach((card) => {
       const i = +card.dataset.i, x = b.itens[i];
       const atualizarStatus = () => ($(".bnr-status", card).innerHTML = bnrStatus(x));
@@ -1535,7 +1545,7 @@
           </div>
         </article>`).join("") || `<p class="hint">Nenhum programa nesta rádio. Clique em <b>+ Novo programa</b>.</p>`}</div>`;
     $$("[name=pgr]", body).forEach((c) => (c.onchange = () => { progRadio = c.value; abaProgramacao(body); }));
-    $("[data-pg-add]", body).onclick = () => { r.programas.unshift(progNovo()); abaProgramacao(body); };
+    $("[data-pg-add]", body).onclick = () => { r.programas.unshift(progNovo()); abaProgramacao(body); irParaNovo(body, ".pg-card", false); };
     $$(".pg-card", body).forEach((card) => {
       const p = r.programas[+card.dataset.i];
       const resumo = () => { $(".pg-quando", card).textContent = resumoProg(p); };
