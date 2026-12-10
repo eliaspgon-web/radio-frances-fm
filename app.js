@@ -1153,7 +1153,8 @@
     if (!url) { out.textContent = "Informe o endereço."; out.className = "test-out err"; return; }
     if (PREVIEW) { out.textContent = "Na prévia o teste não roda. Funciona com o app hospedado."; out.className = "test-out"; return; }
     const a = new Audio(); a.volume = 0.4; out.textContent = "Testando…"; out.className = "test-out";
-    const fim = (ok, msg) => { clearTimeout(t); a.pause(); a.src = ""; out.textContent = msg; out.className = "test-out " + (ok ? "ok" : "err"); };
+    let feito = false;
+    const fim = (ok, msg) => { if (feito) return; feito = true; clearTimeout(t); out.textContent = msg; out.className = "test-out " + (ok ? "ok" : "err"); a.pause(); a.removeAttribute("src"); a.load(); };   // "feito": limpar o áudio depois do teste dispara um "erro" que não deve apagar o ✓
     const t = setTimeout(() => fim(false, "✗ Sem resposta em 10 s"), 10000);
     a.addEventListener("playing", () => setTimeout(() => fim(true, "✓ Stream funcionando"), 1500), { once: true });
     a.addEventListener("error", () => {
