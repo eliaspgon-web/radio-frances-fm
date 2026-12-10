@@ -1,0 +1,11 @@
+{
+  "usuarios": [
+    {
+      "usuario": "admin",
+      "nome": "Administrador",
+      "papel": "admin",
+      "sal": "1ef09262b460bcea6567447af811decb",
+      "pbkdf2": "5a0cb1724e2e4f3b1d4624c1f1e96f1372c403f6fedd22c370a2fc119cd13258"
+    }
+  ]
+}
