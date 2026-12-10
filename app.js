@@ -1232,7 +1232,7 @@
   // BANNERS — carrossel de propaganda/destaques, todo configurável no painel
   // =====================================================================
   const BNR_POS = [["topo", "Topo da página (antes do player)"], ["apos-player", "Logo abaixo do player"], ["apos-radios", "Depois da lista de rádios"], ["apos-atalhos", "Depois do atalho do WhatsApp"], ["apos-noticias", "Depois das notícias"], ["rodape", "Final da página"]];
-  const BNR_FMT = [["16:9", "16:9 · vídeo/TV (1920×1080)"], ["21:9", "21:9 · ultra largo (2100×900)"], ["4:1", "4:1 · faixa (1600×400)"], ["3:1", "3:1 · banner (1500×500)"], ["2:1", "2:1 · destaque (1200×600)"], ["4:3", "4:3 · (1200×900)"], ["1:1", "1:1 · quadrado (1080×1080)"], ["4:5", "4:5 · retrato (1080×1350)"], ["9:16", "9:16 · story (1080×1920)"]];
+  const BNR_FMT = [["8:1", "8:1 · faixa de site, até 720×90 (arte 1440×180)"], ["16:9", "16:9 · vídeo/TV (1920×1080)"], ["21:9", "21:9 · ultra largo (2100×900)"], ["4:1", "4:1 · faixa (1600×400)"], ["3:1", "3:1 · banner (1500×500)"], ["2:1", "2:1 · destaque (1200×600)"], ["4:3", "4:3 · (1200×900)"], ["1:1", "1:1 · quadrado (1080×1080)"], ["4:5", "4:5 · retrato (1080×1350)"], ["9:16", "9:16 · story (1080×1920)"]];
   const BNR_DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
   const bnrPadrao = () => ({ ativo: true, posicao: "apos-player", formato: "3:1", formatoCelular: "", intervalo: 6, transicao: "deslizar", velocidade: 600, autoplay: true, pausarInteracao: true, setas: true, pontos: true, ajuste: "cobrir", raio: 16, largura: "conteudo", embaralhar: false, maxItens: 0, contarMetricas: true, itens: [] });
   const bnrNovo = () => ({ id: uid(), titulo: "", imagem: "", imagemCelular: "", alt: "", legenda: "", corFundo: "#000000", acao: "link", link: "", whatsapp: "", mensagem: "", radio: "", novaAba: true, duracao: 0, prioridade: 0, inicio: "", fim: "", dias: [], horaIni: "", horaFim: "", radios: [], dispositivos: { celular: true, computador: true, tv: true }, ativo: true });
@@ -1288,6 +1288,7 @@
     el.className = `bnr bnr-${fx} bnr-${b.largura === "tela" && !window.RADIO_TV ? "tela" : "conteudo"} ${b.ajuste === "conter" ? "bnr-conter" : ""}`;
     el.style.setProperty("--bnr-ratio", proporcao(b.formato));
     el.style.setProperty("--bnr-ratio-cel", proporcao(b.formatoCelular || b.formato));
+    if (b.formato === "8:1") el.classList.add("bnr-faixa");
     el.style.setProperty("--bnr-raio", (+b.raio >= 0 ? +b.raio : 16) + "px");
     el.style.setProperty("--bnr-vel", (+b.velocidade || 600) + "ms");
     el.setAttribute("aria-roledescription", "carrossel"); el.setAttribute("aria-label", "Destaques");

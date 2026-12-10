@@ -13,7 +13,7 @@
     "corEscura": "#000000",
     "corAreia": "#13110f",
     "portal": "https://francesnews.com.br",
-    "fundo": "",
+    "fundo": "assets/site/fundo.png",
     "tocandoBase": "https://francesfm.com.br/playing/",
     "radioInicial": "maceio",
     "autoplay": true
@@ -130,8 +130,8 @@
   "banners": {
     "ativo": true,
     "posicao": "apos-player",
-    "formato": "3:1",
-    "formatoCelular": "",
+    "formato": "8:1",
+    "formatoCelular": "3:1",
     "intervalo": 6,
     "transicao": "deslizar",
     "velocidade": 600,
@@ -149,8 +149,8 @@
       {
         "id": "exrede",
         "titulo": "Exemplo: Rede Francês FM",
-        "imagem": "assets/banners/exemplo-rede.jpg",
-        "imagemCelular": "",
+        "imagem": "assets/banners/exemplo-rede-720.jpg",
+        "imagemCelular": "assets/banners/exemplo-rede.jpg",
         "alt": "Rede Francês FM: 5 cidades no ar",
         "legenda": "",
         "corFundo": "#000000",
@@ -178,8 +178,8 @@
       {
         "id": "expedido",
         "titulo": "Exemplo: Peça sua música",
-        "imagem": "assets/banners/exemplo-pedido.jpg",
-        "imagemCelular": "",
+        "imagem": "assets/banners/exemplo-pedido-720.jpg",
+        "imagemCelular": "assets/banners/exemplo-pedido.jpg",
         "alt": "Peça sua música e mande seu alô pelo WhatsApp",
         "legenda": "",
         "corFundo": "#000000",

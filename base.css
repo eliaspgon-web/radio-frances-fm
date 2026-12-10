@@ -347,6 +347,9 @@ body.modo-adm [data-open-admin]{display:revert!important}
 
 /* ===== Banners (carrossel) ===== */
 .bnr{position:relative;margin:22px auto;max-width:1180px;width:calc(100% - 32px);user-select:none;-webkit-user-select:none}
+.bnr.bnr-faixa:not(.bnr-tela){max-width:720px}
+@media (max-width:760px){.bnr.bnr-faixa:not(.bnr-tela){max-width:1180px}}
+.bnr-faixa .bnr-seta{width:30px;height:30px;font-size:20px}.bnr-faixa .bnr-pontos{bottom:5px}
 .bnr.bnr-tela{max-width:none;width:100%;--bnr-raio:0px!important}
 .bnr-janela{position:relative;overflow:hidden;border-radius:var(--bnr-raio,16px);aspect-ratio:var(--bnr-ratio,3/1);background:#000;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 @media (max-width:760px){.bnr-janela{aspect-ratio:var(--bnr-ratio-cel,var(--bnr-ratio,3/1))}}
