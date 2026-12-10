@@ -65,6 +65,25 @@
           "fim": "13:00",
           "mostrarComMusica": true,
           "ativo": true
+        },
+        {
+          "id": "ocxbnjq",
+          "nome": "Rádio Corredor",
+          "tipo": "jornalismo",
+          "apresentador": "Juliana Ivo e Levy",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "13:00",
+          "fim": "14:00",
+          "mostrarComMusica": true,
+          "ativo": true
         }
       ]
     },
