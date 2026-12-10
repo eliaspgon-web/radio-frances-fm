@@ -29,6 +29,25 @@
       "ativo": true,
       "programas": [
         {
+          "id": "1jdjva0",
+          "nome": "Mobiliza Brasil",
+          "tipo": "jornalismo",
+          "apresentador": "Drailton Diniz",
+          "descricao": "",
+          "imagem": "assets/uploads/2026-12-10-mxhu11vk-screenshot-2026-12-10-134007.png",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fim": "09:00",
+          "mostrarComMusica": false,
+          "ativo": true
+        },
+        {
           "id": "kiyn1za",
           "nome": "Jornal da Francês",
           "tipo": "jornalismo",
