@@ -1,6 +1,6 @@
 # Francês FM na TV
 
-A versão para TV fica em **https://eliaspgon-web.github.io/radio-frances-fm/tv.html**.
+A versão para TV fica em **https://francesfm.com.br/tv.html**.
 Ela funciona com o controle remoto: as setas escolhem a rádio e o **OK** toca. Os botões Play/Pause e Voltar do controle também funcionam.
 
 Toda mudança feita no painel (rádios, logos, banners) aparece na TV automaticamente, sem reinstalar nada.

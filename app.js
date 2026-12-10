@@ -1599,7 +1599,7 @@
     return caminho;
   }
 
-  const urlAppAdmin = () => { const [dono, nome] = (ghCfg().repo || "eliaspgon-web/radio-frances-fm").split("/"); return `https://${dono}.github.io/${nome}/#admin`; };
+  const urlAppAdmin = () => { const repo = ghCfg().repo || "eliaspgon-web/radio-frances-fm"; if (repo === "eliaspgon-web/radio-frances-fm") return "https://francesfm.com.br/#admin"; const [dono, nome] = repo.split("/"); return `https://${dono}.github.io/${nome}/#admin`; };
   // ----- aba Publicar no GitHub (painel) -----
   function abaGitHub(body) {
     const g = ghCfg();
