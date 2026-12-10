@@ -886,7 +886,7 @@
         <button class="adm-x" data-close aria-label="Fechar">×</button>
         <div class="adm-lock">⚙</div>
         <h2>Painel gerencial</h2>
-        <p>${PREVIEW ? "Prévia: usuário <b>admin</b> e senha <b>frances2026</b>. As alterações ficam salvas só neste navegador." : ESTATICO ? "Entre com seu usuário e senha. No primeiro acesso: <b>admin</b> / <b>frances2026</b> — troque a senha em 🔒 Minha senha." : "Entre com seu usuário e senha."}</p>
+        <p>${PREVIEW ? "Prévia: usuário <b>admin</b> e senha <b>frances2026</b>. As alterações ficam salvas só neste navegador." : "Entre com seu usuário e senha."}</p>
         <form id="adm-form" class="adm-login-form" autocomplete="on">
           <label class="f"><span>Usuário</span><input id="adm-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
           <label class="f"><span>Senha</span><span class="pw"><input type="password" id="adm-senha" name="password" autocomplete="current-password" required><button type="button" class="pw-eye" aria-label="Mostrar senha">👁</button></span></label>
@@ -914,7 +914,7 @@
   async function entrar(usuario, senha, lembrar) {
     if (PREVIEW || ESTATICO) {   // sem servidor: usuários guardados neste navegador (publicar exige o token do GitHub)
       const u = (await usuariosPrevia()).find((x) => x.usuario === usuario);
-      if (!u || u.hash !== (await sha(senha))) return { erro: "Usuário ou senha incorretos." };
+      if (!u || !(await senhaConfere(u, senha))) return { erro: "Usuário ou senha incorretos." };
       return { token: "previa", usuario: u.usuario, nome: u.nome, papel: u.papel, papelNome: PAPEIS[u.papel] };
     }
     try {
@@ -933,10 +933,37 @@
   const PAPEIS = { admin: "Administrador", editor: "Editor" };
   const LS_USERS = "radioapp.usuarios.previa";
   async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+  // Senha guardada com PBKDF2 (sal + 150 mil rodadas): o arquivo de usuários pode ficar no repositório sem expor a senha.
+  async function pbkdf2(senha, sal) {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"]);
+    const b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(sal), iterations: 150000, hash: "SHA-256" }, k, 256);
+    return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  async function definirSenha(u, senha) { u.sal = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((x) => x.toString(16).padStart(2, "0")).join(""); u.pbkdf2 = await pbkdf2(senha, u.sal); delete u.hash; }
+  async function senhaConfere(u, senha) { return u.pbkdf2 ? u.pbkdf2 === (await pbkdf2(senha, u.sal || "")) : u.hash === (await sha(senha)); }
+  // Site no ar (sem servidor): os usuários ficam em data/usuarios.json no repositório, iguais em todos os aparelhos.
+  // Enquanto esse arquivo não existe, vale o acesso inicial. Na prévia do Claude, ficam só neste navegador.
+  let usuariosRepo = null;
   async function usuariosPrevia() {
+    if (ESTATICO && !PREVIEW) {
+      try { const r = await fetch("data/usuarios.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (Array.isArray(j.usuarios) && j.usuarios.length) return (usuariosRepo = j.usuarios); } } catch (e) {}
+      if (usuariosRepo) return usuariosRepo;
+      return [{ usuario: "admin", nome: "Administrador", papel: "admin", hash: await sha("frances2026"), ultimoAcesso: null }];
+    }
     try { const l = JSON.parse(lsGet(LS_USERS) || "null"); if (Array.isArray(l) && l.length) return l; } catch (e) {}
     const l = [{ usuario: "admin", nome: "Administrador", papel: "admin", hash: await sha("frances2026"), ultimoAcesso: null }];
     lsSet(LS_USERS, JSON.stringify(l)); return l;
+  }
+  // grava a lista de usuários: no site, publica no repositório (precisa do GitHub conectado neste aparelho)
+  async function guardarUsuarios(l) {
+    if (ESTATICO && !PREVIEW) {
+      if (!ghPronto()) return "Para a senha valer em todos os aparelhos, conecte o GitHub neste aparelho (aba 🔗 Publicar no GitHub) e tente de novo.";
+      const limpo = l.map((u) => { const x = Object.assign({}, u); delete x.ultimoAcesso; return x; });
+      try { await ghGravar("data/usuarios.json", b64Texto(JSON.stringify({ usuarios: limpo }, null, 2) + "\n"), "Painel: usuários e senhas"); }
+      catch (e) { return "Não salvou no GitHub: " + e.message; }
+      usuariosRepo = limpo; return "";
+    }
+    lsSet(LS_USERS, JSON.stringify(l)); return "";
   }
 
   function telaPainel(ov) {
@@ -2342,7 +2369,7 @@
         if (dados.senha && dados.senha.length < 8) return { erro: "A senha precisa ter pelo menos 8 caracteres." };
         const u = ex || { usuario: login, ultimoAcesso: null };
         u.nome = (dados.nome || login).slice(0, 60); u.papel = dados.papel;
-        if (dados.senha) u.hash = await sha(dados.senha);
+        if (dados.senha) await definirSenha(u, dados.senha);
         if (!ex) l.push(u);
         if (!l.some((x) => x.papel === "admin")) return { erro: "É preciso manter pelo menos um administrador." };
       }
@@ -2351,7 +2378,7 @@
         l = l.filter((u) => u.usuario !== dados.usuario);
         if (!l.some((x) => x.papel === "admin")) return { erro: "É preciso manter pelo menos um administrador." };
       }
-      lsSet(LS_USERS, JSON.stringify(l));
+      if (dados.acao === "salvar" || dados.acao === "excluir") { const er = await guardarUsuarios(l); if (er) return { erro: er }; }
       return { usuarios: l.map((u) => ({ usuario: u.usuario, nome: u.nome, papel: u.papel, papelNome: PAPEIS[u.papel], ultimoAcesso: u.ultimoAcesso })), papeis: PAPEIS };
     }
     try {
@@ -2439,8 +2466,9 @@
       if (a.length < 8) return erro("A nova senha precisa ter pelo menos 8 caracteres.");
       if (PREVIEW || ESTATICO) {
         const l = await usuariosPrevia(), u = l.find((x) => x.usuario === sessao.usuario);
-        if (!u || u.hash !== (await sha(atual))) return erro("Senha atual incorreta.");
-        u.hash = await sha(a); lsSet(LS_USERS, JSON.stringify(l));
+        if (!u || !(await senhaConfere(u, atual))) return erro("Senha atual incorreta.");
+        await definirSenha(u, a);
+        const er = await guardarUsuarios(l); if (er) return erro(er);
       } else {
         try {
           const r = await fetch(API + "auth.php", { method: "POST", headers: authH({ "Content-Type": "application/json" }), body: JSON.stringify({ acao: "trocarSenha", atual, nova: a }) });
@@ -2448,7 +2476,7 @@
           const j = await r.json(); if (!r.ok) return erro(j.erro || "Não foi possível trocar a senha.");
         } catch (er) { return erro("Servidor indisponível."); }
       }
-      e.target.reset(); out.textContent = "✓ Senha alterada."; out.className = "test-out ok"; toast("Senha alterada", "ok");
+      e.target.reset(); out.textContent = ESTATICO && !PREVIEW ? "✓ Senha alterada em todos os aparelhos (vale em 1 a 2 minutos)." : "✓ Senha alterada."; out.className = "test-out ok"; toast("Senha alterada", "ok");
     };
   }
 
