@@ -1,6 +1,14 @@
 {
- "atualizado": "2026-12-10T13:08:13+0000",
+ "atualizado": "2026-12-10T13:11:33+0000",
  "itens": [
+  {
+   "titulo": "Parlamento da Coreia do Sul aprova impeachment inédito do presidente da Suprema Corte",
+   "resumo": "O país passa por uma acirrada disputa política envolvendo os processos judiciais relacionados à declaração de lei marcial feita pelo ex-presidente Yoon Suk Yeol em 2024",
+   "link": "https://francesnews.com.br/post/2026/12/10/49062-parlamento-da-coreia-do-sul-aprova-impeachment-inedito-do-presidente-da-suprema-corte",
+   "data": "2026-12-10T10:07:00-03:00",
+   "fonte": "Francês News",
+   "imagem": "assets/noticias/400494f9d00c5d5d1647.jpg"
+  },
   {
    "titulo": "Poeira de fábrica de cimento atinge lavouras no Cabo de Santo Agostinho, e MP abre inquérito",
    "resumo": "Vistoria da prefeitura confirmou dispersão de pó no Engenho Tiriri, ligada ao tráfego de caminhões em estrada de terra e à atividade da indústria; empresa tem licença vá…",
@@ -32,14 +40,6 @@
    "data": "2026-12-10T09:45:00-03:00",
    "fonte": "Francês News",
    "imagem": "assets/noticias/3cc263d89310637a1cf8.jpg"
-  },
-  {
-   "titulo": "Caixa Tem fora do ar: usuários relatam falhas no dia do pagamento antecipado do Bolsa Família",
-   "resumo": "Aplicativo registra mais de 2,5 mil notificações de problemas nesta quinta-feira (10); beneficiários relatam dificuldades para acessar contas e movimentar dinheiro",
-   "link": "https://francesnews.com.br/post/2026/12/10/49058-caixa-tem-fora-do-ar-usuarios-relatam-falhas-no-dia-do-pagamento-antecipado-do-bolsa-familia",
-   "data": "2026-12-10T09:35:00-03:00",
-   "fonte": "Francês News",
-   "imagem": "assets/noticias/08bdaae7880d7ae63345.jpg"
   }
  ]
 }
