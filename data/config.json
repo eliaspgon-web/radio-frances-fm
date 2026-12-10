@@ -26,7 +26,28 @@
       "frequencia": "106.1 FM",
       "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_MACAAC.aac",
       "logo": "assets/site/icone.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "kiyn1za",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     },
     {
       "id": "caruaru",
@@ -35,7 +56,28 @@
       "frequencia": "105.5 FM",
       "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_CARAAC.aac",
       "logo": "assets/site/icone.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "diyococ",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     },
     {
       "id": "maceio991",
@@ -55,7 +97,28 @@
       "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_BONAAC.aac",
       "mount": "FRANCESFM_BONAAC",
       "logo": "assets/site/icone.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "91mj8g2",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     },
     {
       "id": "rioformoso",
@@ -65,7 +128,28 @@
       "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/FRANCESFM_RIOAAC.aac",
       "mount": "FRANCESFM_RIOAAC",
       "logo": "assets/site/icone.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "l2wqvuc",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     },
     {
       "id": "penedo",
@@ -74,7 +158,28 @@
       "frequencia": "106.3 FM",
       "stream": "https://s16.maxcast.com.br:8711/live",
       "logo": "assets/site/icone.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "lzijl83",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     },
     {
       "id": "9szmfa0",
@@ -92,7 +197,28 @@
       "frequencia": "105.7 FM",
       "stream": "https://stm3.painelcast.com:7188/stream",
       "logo": "assets/site/logo_frances_fm.svg",
-      "ativo": true
+      "ativo": true,
+      "programas": [
+        {
+          "id": "5f3dguy",
+          "nome": "Jornal da Francês",
+          "tipo": "jornalismo",
+          "apresentador": "Mateus Silvino",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
+          "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        }
+      ]
     }
   ],
   "contato": [
@@ -176,7 +302,7 @@
       {
         "id": "exrede",
         "titulo": "Exemplo: Rede Francês FM",
-        "imagem": "assets/banners/rede-7cidades-720.png",
+        "imagem": "assets/banners/rede-7cidades-720.jpg",
         "imagemCelular": "assets/banners/rede-7cidades.jpg",
         "alt": "Rede Francês FM: 7 cidades no ar",
         "legenda": "",
@@ -205,7 +331,7 @@
       {
         "id": "expedido",
         "titulo": "Exemplo: Peça sua música",
-        "imagem": "assets/banners/pedido-720.png",
+        "imagem": "assets/banners/exemplo-pedido-720.jpg",
         "imagemCelular": "assets/banners/exemplo-pedido.jpg",
         "alt": "Peça sua música e mande seu alô pelo WhatsApp",
         "legenda": "",
