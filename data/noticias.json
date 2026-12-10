@@ -1,6 +1,22 @@
 {
- "atualizado": "2026-12-10T11:27:53+0000",
+ "atualizado": "2026-12-10T11:35:45+0000",
  "itens": [
+  {
+   "titulo": "Viçosa terá orçamento de R$ 224,3 milhões em 2027; saúde e educação somam R$ 114,4 milhões",
+   "resumo": "Lei publicada no Diário Oficial estabelece previsão de receitas e despesas para o próximo ano e autoriza abertura de créditos suplementares",
+   "link": "https://francesnews.com.br/post/2026/12/10/49016-vicosa-tera-orcamento-de-r-2243-milhoes-em-2027-saude-e-educacao-somam-r-1144-milhoes",
+   "data": "2026-12-10T08:30:00-03:00",
+   "fonte": "Francês News",
+   "imagem": "assets/noticias/5f8850b0669f6e94380a.jpg"
+  },
+  {
+   "titulo": "Vale do Gás do Povo é liberado para 4,6 milhões de famílias; veja como receber",
+   "resumo": "Benefício permite retirar botijão de gás de 13 quilos sem pagar pela recarga; veja quem tem direito, como consultar e onde utilizar o vale",
+   "link": "https://francesnews.com.br/post/2026/12/10/49032-vale-do-gas-do-povo-e-liberado-para-46-milhoes-de-familias-veja-como-receber",
+   "data": "2026-12-10T08:29:00-03:00",
+   "fonte": "Francês News",
+   "imagem": "assets/noticias/10a4021c8ab723e82de9.jpg"
+  },
   {
    "titulo": "Câmara aprova pacote fiscal com taxação de big techs, alta de imposto para bancos e cobrança sobre LCI e LCA",
    "resumo": "O texto-base passou por 361 votos favoráveis, 122 contrários e duas abstenções",
@@ -24,22 +40,6 @@
    "data": "2026-12-10T08:15:00-03:00",
    "fonte": "Francês News",
    "imagem": "assets/noticias/e6399d0acb6e3820b1a8.jpg"
-  },
-  {
-   "titulo": "Mulher é presa em flagrante após agredir filho de 3 anos por jogar biscoitos no chão, em Maceió",
-   "resumo": "Denúncia partiu da avó materna da criança, que ligou para polícia após ver os ferimentos",
-   "link": "https://francesnews.com.br/post/2026/12/10/49027-mulher-e-presa-em-flagrante-apos-agredir-filho-de-3-anos-por-jogar-biscoitos-no-chao-em-maceio",
-   "data": "2026-12-10T08:12:00-03:00",
-   "fonte": "Francês News",
-   "imagem": "assets/noticias/97778d77922fa901a9ad.jpg"
-  },
-  {
-   "titulo": "Bolsa Família de dezembro é pago para todos os beneficiários nesta quinta (10)",
-   "resumo": "Caixa libera os valores para cerca de 19 milhões de beneficiários em um único dia, sem considerar o final do NIS; veja os valores e os adicionais do programa",
-   "link": "https://francesnews.com.br/post/2026/12/10/49026-bolsa-familia-de-dezembro-e-pago-para-todos-os-beneficiarios-nesta-quinta-10",
-   "data": "2026-12-10T08:12:00-03:00",
-   "fonte": "Francês News",
-   "imagem": "assets/noticias/bd45dc8e923ab551de62.jpg"
   }
  ]
 }
