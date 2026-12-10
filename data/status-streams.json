@@ -1,5 +1,5 @@
 {
-  "verificado": "2026-12-10T10:13:37-03:00",
+  "verificado": "2026-12-10T10:40:07-03:00",
   "radios": {
     "maceio": {
       "nome": "Francês FM Maceió",
@@ -41,12 +41,6 @@
       "nome": "Francês FM Coruripe",
       "ok": true,
       "motivo": "",
-      "desde": "2026-12-10T10:13:37-03:00"
-    },
-    "88qzhvu": {
-      "nome": "Francês FM Arraial do Cabo",
-      "ok": false,
-      "motivo": "Not Available",
       "desde": "2026-12-10T10:13:37-03:00"
     }
   }
