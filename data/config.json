@@ -84,6 +84,15 @@
       "stream": "https://s13.maxcast.com.br:8729/live",
       "logo": "assets/site/logo_frances_fm.svg",
       "ativo": true
+    },
+    {
+      "id": "88qzhvu",
+      "nome": "Francês FM Arraial do Cabo",
+      "cidade": "Arraial do Cabo - RJ",
+      "frequencia": "92.7 FM",
+      "stream": "https://s41.maxcast.com.br:8133/live",
+      "logo": "assets/site/logo_frances_fm.svg",
+      "ativo": true
     }
   ],
   "contato": [
