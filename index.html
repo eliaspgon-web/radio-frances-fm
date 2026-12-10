@@ -133,12 +133,8 @@ body[data-player=playing] .station.active .station-logo{filter:drop-shadow(0 0 4
 /* atalhos (peça sua música / alô) */
 .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 [data-shortcuts] > .shortcut:only-child{grid-column:1/-1;min-height:150px;justify-content:flex-start}
-/* atalho único com as praias de Maceió (coqueiros, jangadas e o mar verde-azulado) */
-[data-shortcuts] > .shortcut:only-child::before{opacity:1;background:linear-gradient(90deg,rgba(214,24,52,.96) 0%,rgba(230,35,29,.88) 30%,rgba(230,35,29,.35) 52%,rgba(230,35,29,0) 66%),url("assets/site/praia-maceio.svg") right center/cover no-repeat}
 [data-shortcuts] > .shortcut:only-child .sc-txt{text-shadow:0 2px 10px rgba(0,0,0,.35)}
 @media (min-width:900px){[data-shortcuts] > .shortcut:only-child .sc-txt{font-size:1.9rem!important;letter-spacing:.01em}}
-[data-shortcuts] > .shortcut:only-child::after{background-color:#25d366;width:44px;height:44px;border-radius:50%;background-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:1}
-@media (max-width:520px){[data-shortcuts] > .shortcut:only-child::before{background:linear-gradient(90deg,rgba(214,24,52,.96) 0%,rgba(230,35,29,.85) 45%,rgba(230,35,29,.2) 80%),url("assets/site/praia-maceio.svg") 80% center/cover no-repeat}}
 [data-shortcuts] > .shortcut:only-child .sc-fig{height:140px}
 [data-shortcuts] > .shortcut:only-child .sc-txt{font-size:1.45rem;line-height:1.15;padding-right:56px;align-self:center}
 @media (max-width:520px){[data-shortcuts] > .shortcut:only-child{min-height:130px}[data-shortcuts] > .shortcut:only-child .sc-fig{height:124px}[data-shortcuts] > .shortcut:only-child .sc-txt{font-size:1.18rem;align-self:center;padding:0 48px 0 4px}}
