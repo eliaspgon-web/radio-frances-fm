@@ -1146,8 +1146,11 @@
     const fim = (ok, msg) => { clearTimeout(t); a.pause(); a.src = ""; out.textContent = msg; out.className = "test-out " + (ok ? "ok" : "err"); };
     const t = setTimeout(() => fim(false, "✗ Sem resposta em 10 s"), 10000);
     a.addEventListener("playing", () => setTimeout(() => fim(true, "✓ Stream funcionando"), 1500), { once: true });
-    a.addEventListener("error", () => fim(false, "✗ Não foi possível tocar este endereço"), { once: true });
-    a.src = url; a.play().catch(() => {});
+    a.addEventListener("error", () => {
+      const c = a.error ? a.error.code : 0;
+      fim(false, c === 2 ? "✗ O servidor do streaming não respondeu (pode estar fora do ar agora)" : c === 4 ? "✗ O navegador não conseguiu tocar esse endereço: confira se o link é o do áudio (termina em /live, /stream, .mp3 ou .aac) e se o servidor aceita https" : "✗ Não foi possível tocar este endereço");
+    }, { once: true });
+    a.src = url; a.play().catch((e) => { if (e && e.name === "NotAllowedError") fim(false, "✗ O navegador bloqueou o som: clique em Testar de novo"); });
   }
 
   // ----- aba Notícias -----
