@@ -487,3 +487,6 @@ svg.mapa circle.vivo{animation:mapa-vivo 1.8s ease-in-out infinite}
 .mon-card summary{cursor:pointer;list-style:none}.mon-card summary small{font-weight:600;color:#6b7180}.mon-card small.mon-ok{color:#17733a}.mon-card small.mon-err{color:#b3261e}.mon-passos{margin:10px 0;padding-left:20px}
 /* iPhone: campos com letra menor que 16px fazem o Safari dar zoom ao tocar; no celular os campos do painel usam 16px */
 @media (max-width:900px){#ra-admin input:not([type=checkbox]):not([type=radio]):not([type=color]),#ra-admin textarea,#ra-admin select{font-size:16px!important}}
+/* texto mais nítido */
+html{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
+.bnr-item img{image-rendering:-webkit-optimize-contrast}

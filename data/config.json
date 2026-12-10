@@ -176,7 +176,7 @@
       {
         "id": "exrede",
         "titulo": "Exemplo: Rede Francês FM",
-        "imagem": "assets/banners/rede-7cidades-720.jpg",
+        "imagem": "assets/banners/rede-7cidades-720.png",
         "imagemCelular": "assets/banners/rede-7cidades.jpg",
         "alt": "Rede Francês FM: 7 cidades no ar",
         "legenda": "",
@@ -205,7 +205,7 @@
       {
         "id": "expedido",
         "titulo": "Exemplo: Peça sua música",
-        "imagem": "assets/banners/exemplo-pedido-720.jpg",
+        "imagem": "assets/banners/pedido-720.png",
         "imagemCelular": "assets/banners/exemplo-pedido.jpg",
         "alt": "Peça sua música e mande seu alô pelo WhatsApp",
         "legenda": "",
