@@ -228,9 +228,7 @@
       if (err && err.name !== "NotAllowedError") return;   // carga interrompida/trocada: não é bloqueio de som automático
       querTocar = false;
       setEstado("paused", "Toque para ouvir");
-      const d = document.createElement("div"); d.id = "toque-ouvir"; d.setAttribute("role", "button");
-      d.innerHTML = `<span>▶</span><b>Toque em qualquer lugar para ouvir</b><small>${esc(atual.nome)}${atual.frequencia ? " · " + esc(atual.frequencia) : ""}</small>`;
-      document.body.appendChild(d);
+      // sem aviso na tela: o primeiro toque em qualquer lugar começa a rádio
       ["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, comecar, { capture: true, once: false }));
     });
   }
