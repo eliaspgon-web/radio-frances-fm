@@ -84,6 +84,15 @@
       "stream": "https://s13.maxcast.com.br:8729/live",
       "logo": "assets/site/logo_frances_fm.svg",
       "ativo": true
+    },
+    {
+      "id": "451eisu",
+      "nome": "Francês FM Palmeira Dos ìndios",
+      "cidade": "Palmeira dos ìndios - AL",
+      "frequencia": "105.5 FM",
+      "stream": "https://stm3.painelcast.com:7188/stream",
+      "logo": "assets/site/logo_frances_fm.svg",
+      "ativo": true
     }
   ],
   "contato": [
