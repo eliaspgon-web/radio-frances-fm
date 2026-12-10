@@ -1100,7 +1100,8 @@
   function abaRadios(body) {
     const rs = rascunho.radios;
     body.innerHTML = `
-      <div class="adm-head"><h3>Rádios e endereços de streaming</h3><button class="btn primary sm" data-add>+ Adicionar rádio</button></div>
+      <div class="adm-head"><h3>Rádios e endereços de streaming</h3><span class="adm-actions"><button class="btn ghost sm" data-checkall>📡 Verificar se estão no ar</button><button class="btn primary sm" data-add>+ Adicionar rádio</button></span></div>
+      <div class="check-resumo" data-checkres hidden></div>
       <div class="adm-card"><div class="grid">
         <label class="f"><span>Rádio que toca ao abrir o app</span><select data-ini>${rs.filter((r) => r.ativo !== false).map((r) => `<option value="${esc(r.id)}" ${(rascunho.site.radioInicial || "maceio") === r.id ? "selected" : ""}>${esc(r.nome)}${r.frequencia ? " · " + esc(r.frequencia) : ""}</option>`).join("")}</select></label>
         <label class="f"><span>Tocar sozinho ao abrir</span><label class="switch" style="margin-top:8px"><input type="checkbox" data-auto ${rascunho.site.autoplay !== false ? "checked" : ""}><i></i><span>${"Ligado"}</span></label></label>
@@ -1134,6 +1135,7 @@
       </div>`;
     $("[data-ini]", body).onchange = (e) => (rascunho.site.radioInicial = e.target.value);
     $("[data-auto]", body).onchange = (e) => (rascunho.site.autoplay = e.target.checked);
+    $("[data-checkall]", body).onclick = (e) => verificarTodas(body, e.currentTarget);
     $("[data-add]", body).onclick = () => { rs.push({ id: uid(), nome: "Nova rádio", cidade: "", frequencia: "", stream: "", logo: rascunho.site.logo || "", ativo: true }); abaRadios(body); irParaNovo(body, ".adm-card[data-i]", true); };
     $$(".adm-card[data-i]", body).forEach((card) => {
       const i = +card.dataset.i, r = rs[i];
@@ -1160,6 +1162,36 @@
       el.classList.add("adm-novo"); setTimeout(() => el.classList.remove("adm-novo"), 2200);
       const f = $("input:not([type=checkbox]):not([type=color]):not([type=file]), textarea", el); if (f) setTimeout(() => { f.focus({ preventScroll: true }); if (f.select) f.select(); }, 450);
     });
+  }
+
+  // verifica um stream sem tocar som: ok quando o navegador consegue carregar o áudio
+  function checarStream(url, ms = 12000) {
+    return new Promise((res) => {
+      if (!url) return res({ ok: false, msg: "sem endereço" });
+      const a = new Audio(); a.muted = true; a.preload = "auto"; let feito = false;
+      const fim = (ok, msg) => { if (feito) return; feito = true; clearTimeout(t); a.removeAttribute("src"); a.load(); res({ ok, msg }); };
+      const t = setTimeout(() => fim(false, "sem resposta em " + Math.round(ms / 1000) + " s"), ms);
+      a.addEventListener("canplay", () => fim(true, "no ar"), { once: true });
+      a.addEventListener("error", () => { const c = a.error ? a.error.code : 0; fim(false, c === 2 ? "servidor não respondeu" : c === 4 ? "endereço não toca (link errado ou sem https)" : "erro ao carregar"); }, { once: true });
+      a.src = urlStream(url); a.load();
+    });
+  }
+  async function verificarTodas(body, btn) {
+    if (PREVIEW) { toast("Na prévia a verificação não roda. Funciona no painel do site."); return; }
+    const cards = $$(".adm-card[data-i]", body), res = $("[data-checkres]", body);
+    btn.disabled = true; btn.textContent = "📡 Verificando…"; res.hidden = false; res.className = "check-resumo"; res.textContent = "Verificando " + cards.length + " rádios…";
+    const out = await Promise.all(cards.map(async (card) => {
+      const r = rascunho.radios[+card.dataset.i], o = $(".test-out", card);
+      if (r.ativo === false) { if (o) { o.textContent = "— desativada"; o.className = "test-out"; } return null; }
+      if (o) { o.textContent = "Verificando…"; o.className = "test-out"; }
+      const x = await checarStream(r.stream);
+      if (o) { o.textContent = (x.ok ? "✓ No ar" : "✗ Fora do ar: " + x.msg) + " · " + new Date().toLocaleTimeString("pt-BR"); o.className = "test-out " + (x.ok ? "ok" : "err"); }
+      return { nome: r.nome, ok: x.ok };
+    }));
+    const l = out.filter(Boolean), caidas = l.filter((x) => !x.ok);
+    res.className = "check-resumo " + (caidas.length ? "err" : "ok");
+    res.textContent = caidas.length ? `✗ ${caidas.length} de ${l.length} fora do ar: ${caidas.map((x) => x.nome).join(", ")}` : `✓ Todas as ${l.length} rádios estão no ar (${new Date().toLocaleTimeString("pt-BR")})`;
+    btn.disabled = false; btn.textContent = "📡 Verificar de novo";
   }
 
   function testarStream(url, out) {
