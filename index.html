@@ -107,7 +107,8 @@ body[data-video=live] .pill.watch .ico::after{content:"";position:absolute;top:0
 .sec-h a.more:hover{color:#fff}
 
 /* rádios ao vivo (cards do site) */
-.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));grid-auto-rows:1fr;gap:16px}
+@media (max-width:420px){.stations{grid-template-columns:1fr}}
 .station{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:8px;border:1px solid var(--primary);background:var(--card);color:#fff;text-align:left;transition:transform .15s,box-shadow .15s}
 .station:hover{transform:translateY(-2px);box-shadow:0 10px 26px color-mix(in srgb,var(--primary) 25%,transparent)}
 .station.active{background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 22%,var(--card)),var(--card))}
@@ -118,7 +119,8 @@ body[data-player=playing] .station.active .station-logo{filter:drop-shadow(0 0 4
 .station-info strong{font-size:1rem;font-weight:700;text-transform:uppercase}
 .station-info small{font-size:.85rem;color:#fff;font-weight:500;opacity:.85}
 /* nome e cidade sempre inteiros, no tamanho normal: se não couber numa linha, quebra para a seguinte */
-.station-info strong,.station-info small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+.station-info strong,.station-info small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.station{height:100%}
 .station-info strong{font-size:1rem;line-height:1.2}
 .station-info small{font-size:.85rem}
 .station-state em{font-style:normal}
