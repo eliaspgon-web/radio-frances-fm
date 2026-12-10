@@ -489,3 +489,10 @@ svg.mapa circle.vivo{animation:mapa-vivo 1.8s ease-in-out infinite}
 @media (max-width:900px){#ra-admin input:not([type=checkbox]):not([type=radio]):not([type=color]),#ra-admin textarea,#ra-admin select{font-size:16px!important}}
 /* texto mais nítido */
 html{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
+.ordem-card summary{cursor:pointer;list-style:none}.ordem-card summary small{color:#6b7180;font-weight:600}
+.ordem-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ordem-lista li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e6ee;border-radius:10px;padding:6px 8px}
+.ordem-lista li.off{opacity:.55}.ordem-lista li.arrastando{box-shadow:0 8px 24px rgba(0,0,0,.18);border-color:var(--primary);background:#fff7f6}
+.ordem-alca{cursor:grab;touch-action:none;user-select:none;font-size:1.2rem;color:#8a90a0;padding:4px 6px}
+.ordem-n{width:22px;text-align:center;font-weight:800;color:var(--primary)}
+.ordem-nome{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ordem-nome small{color:#6b7180;font-weight:600}

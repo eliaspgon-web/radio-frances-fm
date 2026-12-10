@@ -1116,6 +1116,10 @@
     body.innerHTML = `
       <div class="adm-head"><h3>Rádios e endereços de streaming</h3><span class="adm-actions"><button class="btn ghost sm" data-checkall>📡 Verificar se estão no ar</button><button class="btn primary sm" data-add>+ Adicionar rádio</button></span></div>
       <div class="check-resumo" data-checkres hidden></div>
+      <details class="adm-card ordem-card" open><summary><b>↕ Ordem das rádios no site e no app</b> <small>arraste pelo ⠿ ou use as setas</small></summary>
+        <ol class="ordem-lista" data-ordem>${rs.map((r, i) => `<li data-oi="${i}" class="${r.ativo === false ? "off" : ""}"><span class="ordem-alca" title="Arrastar">⠿</span><span class="ordem-n">${i + 1}</span><span class="ordem-nome">${esc(r.nome || "Nova rádio")}${r.frequencia ? ` <small>${esc(r.frequencia)}</small>` : ""}</span><button type="button" class="icon" data-omove="-1" ${i === 0 ? "disabled" : ""} title="Subir">↑</button><button type="button" class="icon" data-omove="1" ${i === rs.length - 1 ? "disabled" : ""} title="Descer">↓</button></li>`).join("")}</ol>
+        <p class="hint" style="margin:8px 0 0">A ordem vale para a lista "Rádios ao vivo", o seletor de rádio e o app. Depois clique em <b>Salvar alterações</b>.</p>
+      </details>
       <details class="adm-card mon-card"${rascunho.monitor && rascunho.monitor.ntfy ? "" : " open"}><summary><b>🔔 Avisos de queda no celular e e-mail</b> <small data-monres>— carregando status…</small></summary>
         <p class="hint">A cada 5 minutos o sistema confere todos os streams (inclusive rádios novas). Se algum cair ou voltar, chega um aviso no celular e no e-mail.</p>
         <div class="grid">
@@ -1160,6 +1164,8 @@
     $("[data-ini]", body).onchange = (e) => (rascunho.site.radioInicial = e.target.value);
     $("[data-auto]", body).onchange = (e) => (rascunho.site.autoplay = e.target.checked);
     $("[data-checkall]", body).onclick = (e) => verificarTodas(body, e.currentTarget);
+    ordenarArrastando($("[data-ordem]", body), (de, para) => { const [x] = rs.splice(de, 1); rs.splice(para, 0, x); abaRadios(body); toast("Ordem alterada: clique em Salvar alterações para publicar"); });
+    $$("[data-omove]", body).forEach((b) => (b.onclick = () => { const i = +b.closest("li").dataset.oi, j = i + +b.dataset.omove; [rs[i], rs[j]] = [rs[j], rs[i]]; abaRadios(body); }));
     rascunho.monitor = rascunho.monitor || { ativo: true, ntfy: "francesfm-alerta-" + Math.random().toString(16).slice(2, 10), email: "" };
     $$("[data-mon]", body).forEach((inp) => inp.addEventListener("input", () => { rascunho.monitor[inp.dataset.mon] = inp.type === "checkbox" ? inp.checked : inp.value.trim(); }));
     $$("[data-mon=ativo]", body).forEach((c) => c.addEventListener("change", () => c.dispatchEvent(new Event("input"))));
@@ -1237,6 +1243,29 @@
     res.className = "check-resumo " + (caidas.length ? "err" : "ok");
     res.textContent = caidas.length ? `✗ ${caidas.length} de ${l.length} fora do ar: ${caidas.map((x) => x.nome).join(", ")}` : `✓ Todas as ${l.length} rádios estão no ar (${new Date().toLocaleTimeString("pt-BR")})`;
     btn.disabled = false; btn.textContent = "📡 Verificar de novo";
+  }
+
+  // arrastar para reordenar (mouse e toque): segura a alça ⠿ e solta na nova posição
+  function ordenarArrastando(lista, aoSoltar) {
+    if (!lista) return;
+    $$(".ordem-alca", lista).forEach((alca) => alca.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const item = alca.closest("li"), de = +item.dataset.oi;
+      item.classList.add("arrastando"); alca.setPointerCapture(e.pointerId);
+      const mover = (ev) => {
+        const alvo = document.elementFromPoint(ev.clientX, ev.clientY); const li = alvo && alvo.closest && alvo.closest("li[data-oi]");
+        if (!li || li === item || li.parentNode !== lista) return;
+        const r = li.getBoundingClientRect();
+        lista.insertBefore(item, ev.clientY < r.top + r.height / 2 ? li : li.nextSibling);
+      };
+      const soltar = () => {
+        alca.removeEventListener("pointermove", mover); alca.removeEventListener("pointerup", soltar); alca.removeEventListener("pointercancel", soltar);
+        item.classList.remove("arrastando");
+        const para = [...lista.children].indexOf(item);
+        if (para !== de && para >= 0) aoSoltar(de, para);
+      };
+      alca.addEventListener("pointermove", mover); alca.addEventListener("pointerup", soltar); alca.addEventListener("pointercancel", soltar);
+    }));
   }
 
   function testarStream(url, out) {
