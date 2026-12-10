@@ -4,8 +4,8 @@
       "usuario": "admin",
       "nome": "Administrador",
       "papel": "admin",
-      "sal": "1ef09262b460bcea6567447af811decb",
-      "pbkdf2": "5a0cb1724e2e4f3b1d4624c1f1e96f1372c403f6fedd22c370a2fc119cd13258"
+      "sal": "a72d95a85c4ed45d0bd7f3890ca71c39",
+      "pbkdf2": "c30065ff3eb86e2e2ec5f37539309f74bb5e84f485c4c477ec3e8cf0db669918"
     }
   ]
 }
