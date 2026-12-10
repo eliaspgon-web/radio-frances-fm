@@ -66,6 +66,15 @@
       "mount": "FRANCESFM_RIOAAC",
       "logo": "assets/site/icone.svg",
       "ativo": true
+    },
+    {
+      "id": "penedo",
+      "nome": "Francês FM Penedo",
+      "cidade": "Penedo - AL",
+      "frequencia": "106.3 FM",
+      "stream": "https://s16.maxcast.com.br:8711/live",
+      "logo": "assets/site/icone.svg",
+      "ativo": true
     }
   ],
   "contato": [
