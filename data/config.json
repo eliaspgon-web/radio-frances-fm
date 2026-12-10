@@ -46,6 +46,25 @@
           "fim": "12:00",
           "mostrarComMusica": true,
           "ativo": true
+        },
+        {
+          "id": "vdmvnkb",
+          "nome": "FSportes",
+          "tipo": "esporte",
+          "apresentador": "Rafael Medeiros E Vinicius Rocha",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "12:00",
+          "fim": "13:00",
+          "mostrarComMusica": true,
+          "ativo": true
         }
       ]
     },
@@ -74,6 +93,25 @@
           ],
           "inicio": "11:00",
           "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        },
+        {
+          "id": "37qyexe",
+          "nome": "FSportes",
+          "tipo": "esporte",
+          "apresentador": "Rafael Medeiros E Vinicius Rocha",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "12:00",
+          "fim": "13:00",
           "mostrarComMusica": true,
           "ativo": true
         }
@@ -117,6 +155,25 @@
           "fim": "12:00",
           "mostrarComMusica": true,
           "ativo": true
+        },
+        {
+          "id": "eh7onr7",
+          "nome": "FSportes",
+          "tipo": "esporte",
+          "apresentador": "Rafael Medeiros E Vinicius Rocha",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "12:00",
+          "fim": "13:00",
+          "mostrarComMusica": true,
+          "ativo": true
         }
       ]
     },
@@ -146,6 +203,25 @@
           ],
           "inicio": "11:00",
           "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        },
+        {
+          "id": "vlwph6c",
+          "nome": "FSportes",
+          "tipo": "esporte",
+          "apresentador": "Rafael Medeiros E Vinicius Rocha",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "12:00",
+          "fim": "13:00",
           "mostrarComMusica": true,
           "ativo": true
         }
@@ -215,6 +291,25 @@
           ],
           "inicio": "11:00",
           "fim": "12:00",
+          "mostrarComMusica": true,
+          "ativo": true
+        },
+        {
+          "id": "gf523od",
+          "nome": "FSportes",
+          "tipo": "esporte",
+          "apresentador": "Rafael Medeiros E Vinicius Rocha",
+          "descricao": "",
+          "imagem": "",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "12:00",
+          "fim": "13:00",
           "mostrarComMusica": true,
           "ativo": true
         }
