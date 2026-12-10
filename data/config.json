@@ -84,15 +84,6 @@
       "stream": "https://s13.maxcast.com.br:8729/live",
       "logo": "assets/site/logo_frances_fm.svg",
       "ativo": true
-    },
-    {
-      "id": "88qzhvu",
-      "nome": "Francês FM Arraial do Cabo",
-      "cidade": "Arraial do Cabo - RJ",
-      "frequencia": "92.7 FM",
-      "stream": "https://s41.maxcast.com.br:8133/live",
-      "logo": "assets/site/logo_frances_fm.svg",
-      "ativo": true
     }
   ],
   "contato": [
@@ -176,8 +167,8 @@
       {
         "id": "exrede",
         "titulo": "Exemplo: Rede Francês FM",
-        "imagem": "assets/banners/rede-7cidades-720.jpg",
-        "imagemCelular": "assets/banners/rede-7cidades.jpg",
+        "imagem": "assets/banners/exemplo-rede-720.jpg",
+        "imagemCelular": "assets/banners/exemplo-rede.jpg",
         "alt": "Rede Francês FM: 7 cidades no ar",
         "legenda": "",
         "corFundo": "#000000",
