@@ -1,0 +1,35 @@
+{
+  "verificado": "2026-12-10T09:46:50-03:00",
+  "radios": {
+    "maceio": {
+      "nome": "Francês FM Maceió",
+      "ok": true,
+      "motivo": "",
+      "desde": "2026-12-10T09:46:50-03:00"
+    },
+    "caruaru": {
+      "nome": "Francês FM Caruaru",
+      "ok": true,
+      "motivo": "",
+      "desde": "2026-12-10T09:46:50-03:00"
+    },
+    "maceio991": {
+      "nome": "Francês FM Maceió",
+      "ok": true,
+      "motivo": "",
+      "desde": "2026-12-10T09:46:50-03:00"
+    },
+    "bonito": {
+      "nome": "Francês FM Bonito",
+      "ok": true,
+      "motivo": "",
+      "desde": "2026-12-10T09:46:50-03:00"
+    },
+    "rioformoso": {
+      "nome": "Francês FM Rio Formoso",
+      "ok": true,
+      "motivo": "",
+      "desde": "2026-12-10T09:46:50-03:00"
+    }
+  }
+}
