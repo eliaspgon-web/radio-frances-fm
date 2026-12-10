@@ -130,7 +130,9 @@
   }
 
   // ---------- rádios ----------
-  const radiosAtivas = () => (config.radios || []).filter((r) => r.ativo !== false);
+  // endereço do streaming: sem "https://" ele é completado; em site https, "http://" vira "https://" (o navegador bloqueia áudio http)
+  const urlStream = (u) => { u = String(u || "").trim(); if (!u) return ""; if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, ""); if (location.protocol === "https:" && /^http:\/\//i.test(u)) u = "https://" + u.slice(7); return u; };
+  const radiosAtivas = () => (config.radios || []).filter((r) => r.ativo !== false).map((r) => { if (r.stream) r.stream = urlStream(r.stream); return r; });
 
   function renderRadios() {
     const lista = radiosAtivas();
@@ -1126,7 +1128,8 @@
       $$("[data-k=ativo]", card).forEach((c) => c.addEventListener("change", () => c.dispatchEvent(new Event("input"))));
       $("[data-del]", card).onclick = () => { if (card.dataset.confirm) { rs.splice(i, 1); abaRadios(body); } else { card.dataset.confirm = 1; toast("Clique na lixeira de novo para confirmar a exclusão"); setTimeout(() => delete card.dataset.confirm, 3000); } };
       $$("[data-move]", card).forEach((b) => (b.onclick = () => { const j = i + +b.dataset.move; [rs[i], rs[j]] = [rs[j], rs[i]]; abaRadios(body); }));
-      $("[data-test]", card).onclick = () => testarStream(r.stream, $(".test-out", card));
+      $$("[data-k=stream]", card).forEach((inp) => inp.addEventListener("change", () => { const n = urlStream(inp.value); if (n !== inp.value) { inp.value = n; r.stream = n; } }));
+      $("[data-test]", card).onclick = () => { const inp = $("[data-k=stream]", card); if (inp) { inp.value = r.stream = urlStream(inp.value); } testarStream(r.stream, $(".test-out", card)); };
       ligarImagens(card);
       $$(".img-field input[data-k]", card).forEach((inp) => inp.addEventListener("input", () => (r[inp.dataset.k] = inp.value.trim())));
     });
