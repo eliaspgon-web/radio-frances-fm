@@ -1,5 +1,5 @@
 {
-  "verificado": "2026-12-11T03:18:28-03:00",
+  "verificado": "2026-12-13T17:43:39-03:00",
   "radios": {
     "maceio": {
       "nome": "Francês FM Maceió",
@@ -33,9 +33,9 @@
     },
     "penedo": {
       "nome": "Francês FM Penedo",
-      "ok": true,
-      "motivo": "",
-      "desde": "2026-12-10T09:52:37-03:00"
+      "ok": false,
+      "motivo": "Not Available",
+      "desde": "2026-12-13T17:43:39-03:00"
     },
     "9szmfa0": {
       "nome": "Francês FM Coruripe",
