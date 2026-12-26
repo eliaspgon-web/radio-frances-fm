@@ -1,5 +1,5 @@
 {
-  "verificado": "2026-12-25T18:10:47-03:00",
+  "verificado": "2026-12-25T21:46:09-03:00",
   "radios": {
     "maceio": {
       "nome": "Francês FM Maceió",
@@ -21,9 +21,9 @@
     },
     "bonito": {
       "nome": "Francês FM Bonito",
-      "ok": true,
-      "motivo": "",
-      "desde": "2026-12-24T13:05:42-03:00"
+      "ok": false,
+      "motivo": "Service Unavailable",
+      "desde": "2026-12-25T21:46:09-03:00"
     },
     "rioformoso": {
       "nome": "Francês FM Rio Formoso",
