@@ -1,11 +1,11 @@
 {
-  "verificado": "2026-12-26T19:45:58-03:00",
+  "verificado": "2026-12-27T23:50:09-03:00",
   "radios": {
     "maceio": {
       "nome": "Francês FM Maceió",
-      "ok": true,
-      "motivo": "",
-      "desde": "2026-12-10T09:46:50-03:00"
+      "ok": false,
+      "motivo": "Not Found",
+      "desde": "2026-12-27T23:50:09-03:00"
     },
     "caruaru": {
       "nome": "Francês FM Caruaru",
