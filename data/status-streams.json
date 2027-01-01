@@ -1,10 +1,10 @@
 {
-  "verificado": "2027-01-01T15:46:41-03:00",
+  "verificado": "2027-01-01T15:47:41-03:00",
   "radios": {
     "maceio": {
       "nome": "Francês FM Maceió",
       "ok": false,
-      "motivo": "Service Unavailable",
+      "motivo": "Not Found",
       "desde": "2027-01-01T15:46:41-03:00"
     },
     "caruaru": {
@@ -15,9 +15,9 @@
     },
     "maceio991": {
       "nome": "Francês FM Maceió",
-      "ok": false,
-      "motivo": "Service Unavailable",
-      "desde": "2027-01-01T15:46:41-03:00"
+      "ok": true,
+      "motivo": "",
+      "desde": "2027-01-01T15:47:41-03:00"
     },
     "bonito": {
       "nome": "Francês FM Bonito",
